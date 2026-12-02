@@ -46,6 +46,35 @@ $ du -h default.jpg
 492K    default.jpg
 ```
 
+## How to update
+
+Updates are not deployed automatically. Run the following on the server:
+
+```
+$ cd /home/docker/compose/iiif-server
+
+$ sudo git pull
+
+$ sudo docker-compose pull
+
+$ sudo docker-compose build --pull
+
+$ sudo docker-compose up -d
+```
+
+`build --pull` also refreshes the Python base image. `up -d` recreates only the
+containers whose image has changed, so expect a few seconds of downtime.
+
+`docker-compose.yml` is not tracked by git and is left untouched by `git pull`.
+When `docker-compose.sample.yml` changes (e.g. a new iipsrv version), apply the
+change to `docker-compose.yml` by hand:
+
+```
+$ sudo git diff ORIG_HEAD -- docker-compose.sample.yml
+```
+
+Then check that the server responds (see "Access via HTTP" above).
+
 ## Maintenance
 
 GitHub Actions runs the tests on every push (`.github/workflows/test.yml`), both
